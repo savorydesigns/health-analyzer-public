@@ -1,0 +1,38 @@
+# Secrets — never commit your API key
+.env
+
+# Generated reports may contain health data
+health_report_*.md
+health_comparison_*.md
+
+# Privacy-review scratch file (de-identified data, written transiently)
+scrubbed_review.txt
+
+# Portfolio/reference docs — kept local, not part of the repo
+PORTFOLIO.md
+design-decision-inference.md
+
+# Real medical record files — do not commit PHI.
+# Commit synthetic fixtures explicitly with `git add -f` if needed.
+*.xml
+*.pdf
+*.json
+!package.json
+
+# Node / Electron
+node_modules/
+electron/dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

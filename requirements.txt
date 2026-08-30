@@ -1,0 +1,7 @@
+anthropic
+lxml
+pdfplumber
+spacy
+rich
+python-dotenv
+sv-ttk

@@ -1,0 +1,12 @@
+{
+  "name": "savory-health",
+  "version": "1.0.0",
+  "description": "Savory Health — desktop UI for the local medical-record analyzer",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.4.11"
+  }
+}

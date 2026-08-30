@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Savory Health</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <h1>SAVORY&nbsp;HEALTH</h1>
+      </div>
+      <button id="theme-toggle" class="btn ghost icon-btn" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+    </header>
+
+    <main id="app">
+      <!-- ============ HOME ============ -->
+      <section class="screen" id="screen-home">
+        <div class="wrap">
+          <div class="page-head">
+            <h2>Analyze a medical record</h2>
+            <p class="muted">Everything runs locally. Only de-identified data you approve is sent for analysis.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span class="step">1</span> Record file</div>
+            <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose a record file">
+              <div class="dz-icon">⤓</div>
+              <div class="dz-text">Drag a file here, or <span class="link">click to browse</span></div>
+              <div class="dz-sub muted">CCDA XML · PDF · JSON</div>
+            </div>
+            <div id="file-pill" class="file-pill hidden">
+              <span class="badge ok">selected</span>
+              <span id="file-name" class="mono"></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span class="step">2</span> API key &amp; model</div>
+            <label class="field">
+              <span class="label">Anthropic API key</span>
+              <div class="input-row">
+                <input id="api-key" type="password" class="input" placeholder="sk-ant-…" autocomplete="off" />
+                <button id="key-toggle" class="btn secondary" type="button">Show</button>
+              </div>
+              <span class="help muted">Stored locally in <span class="mono">.env</span> only.</span>
+            </label>
+            <label class="field">
+              <span class="label">Model</span>
+              <select id="model" class="input"></select>
+              <span id="model-desc" class="help muted"></span>
+            </label>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span class="step">3</span> About you
+              <span class="card-title-note muted">optional</span>
+              <label class="switch-inline">
+                <input type="checkbox" id="labs-only" />
+                <span>Labs only (skip)</span>
+              </label>
+            </div>
+            <div id="intake">
+              <div class="grid-2">
+                <label class="field">
+                  <span class="label">Sex</span>
+                  <select id="sex" class="input">
+                    <option value=""></option>
+                    <option>Male</option>
+                    <option>Female</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="label">Age</span>
+                  <input id="age" class="input" inputmode="numeric" placeholder="e.g. 47" />
+                </label>
+              </div>
+              <label class="field">
+                <span class="label">Conditions / diagnoses you're aware of</span>
+                <input id="conditions" class="input" placeholder="comma-separated" />
+              </label>
+
+              <div class="field">
+                <span class="label">Current medications / supplements <span class="muted">(overrides the record)</span></span>
+                <div class="meds-head muted">
+                  <span>Name</span><span>Dose</span><span>Frequency</span><span></span>
+                </div>
+                <div id="meds"></div>
+                <button id="add-med" class="btn ghost small" type="button">+ Add medication</button>
+              </div>
+
+              <label class="field">
+                <span class="label">How are you feeling lately?</span>
+                <textarea id="current_feeling" class="input" rows="2" placeholder="energy, sleep, digestion, mood…"></textarea>
+              </label>
+              <label class="field">
+                <span class="label">New symptoms or concerns</span>
+                <textarea id="new_symptoms" class="input" rows="2"></textarea>
+              </label>
+              <label class="field">
+                <span class="label">Your main health goals</span>
+                <textarea id="goals" class="input" rows="2"></textarea>
+              </label>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="run" class="btn primary">Run analysis →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROGRESS ============ -->
+      <section class="screen hidden" id="screen-progress">
+        <div class="wrap center-col">
+          <div class="spinner" aria-hidden="true"></div>
+          <h2 id="progress-title">Working…</h2>
+          <p id="progress-msg" class="muted"></p>
+        </div>
+      </section>
+
+      <!-- ============ REVIEW ============ -->
+      <section class="screen hidden" id="screen-review">
+        <div class="wrap">
+          <div class="page-head">
+            <h2>Privacy review <span class="badge warn">nothing sent yet</span></h2>
+            <p class="muted">
+              This is exactly what will be sent — <span id="redaction-count" class="mono"></span> redactions.
+              Edit or delete anything private; your changes are used as-is.
+            </p>
+          </div>
+          <div class="card no-pad">
+            <textarea id="review-text" class="review-text mono" spellcheck="false"></textarea>
+          </div>
+          <div class="actions spread">
+            <button id="review-cancel" class="btn secondary">← Cancel</button>
+            <button id="review-send" class="btn primary">Send to Claude →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ REPORT ============ -->
+      <section class="screen hidden" id="screen-report">
+        <div class="wrap">
+          <div class="page-head">
+            <h2>Your report</h2>
+            <p class="muted">Saved to <span id="report-path" class="mono"></span></p>
+          </div>
+          <div class="card report" id="report-body"></div>
+          <div class="actions spread">
+            <button id="report-new" class="btn secondary">← New analysis</button>
+            <button id="report-open" class="btn primary">Open report file</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
